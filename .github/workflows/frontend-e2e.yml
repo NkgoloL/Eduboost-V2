@@ -56,6 +56,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Production Build
         working-directory: app/frontend
+        env:
+          NEXT_PUBLIC_API_URL: https://api.example.invalid/api/v2
         run: pnpm build
 
   playwright-e2e:

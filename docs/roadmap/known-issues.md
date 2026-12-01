@@ -7,7 +7,7 @@ audience: "internal"
 source_of_truth: false
 supersedes: []
 superseded_by: null
-last_reviewed: "2026-09-13"
+last_reviewed: "2026-10-26"
 review_interval_days: 90
 evidence_command: "make docs-housekeeping-check"
 code_anchors: "[]"
@@ -20,22 +20,18 @@ without authorising release, deployment, traffic expansion, or payment processin
 
 ## Frontend build-time API URL wiring
 
-**Status:** Identified remediation debt; not a TSR-B01 closure prerequisite.
+**Status:** Build contract implemented; deployment wiring remains open.
 
-The active `codex` branch does not currently provide `NEXT_PUBLIC_API_URL` to the
-Next.js builder stage. `app/frontend/next.config.js` requires this value outside
-development/test and the value is embedded at build time; a runtime Compose
-environment variable cannot reliably rewrite the already-built client bundle.
+The public API URL is a build-time value embedded in the Next.js browser bundle. The
+frontend image now requires `NEXT_PUBLIC_API_URL` in the builder, and production
+Compose requires the caller to provide it. The committed `.env.production` no
+longer points at the Render preview API. A runtime environment value cannot change
+an already-built client bundle.
 
-The fix-only change in `9d4c2dd383` adds `ARG NEXT_PUBLIC_API_URL` and matching
-builder-stage `ENV` lines to `docker/Dockerfile.frontend`, but its localhost
-default is not sufficient as a production deployment contract.
-`docker-compose.prod.yml` currently supplies `NEXT_PUBLIC_API_URL` under
-`environment`, not `build.args`.
+Azure Container Apps is the repository-declared production API target, but the
+current Bicep configuration provisions no frontend and no pipeline passes its
+`apiUrl` output into a frontend build. The frontend deployment must supply the
+deployed ACA API URL explicitly before it can be considered aligned or verified.
 
-**Required follow-up:** Decide and implement explicit build-time argument wiring
-for production (and verify local/staging Compose behavior), with tests or build
-evidence proving the intended API URL is present in the built frontend.
-
-This item is tracked separately from B01 governance evidence and does not
-authorise release, deployment, traffic expansion, or payment processing.
+**Required follow-up:** Connect the ACA `apiUrl` output to the chosen frontend
+deployment build and verify the URL in the built browser bundle and deployed runtime.

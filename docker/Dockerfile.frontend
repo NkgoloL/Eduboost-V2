@@ -17,9 +17,14 @@ RUN corepack enable && corepack prepare pnpm@9.14.4 --activate
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+# The public API URL is embedded in the browser bundle at build time.
+ARG NEXT_PUBLIC_API_URL
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+
 # Disable telemetry during build
 ENV NEXT_TELEMETRY_DISABLED=1
 
+RUN test -n "$NEXT_PUBLIC_API_URL" || (echo "NEXT_PUBLIC_API_URL must be supplied for the frontend build" >&2; exit 1)
 RUN pnpm run build
 
 # ── Production Stage ─────────────────────────────────────────────────────────

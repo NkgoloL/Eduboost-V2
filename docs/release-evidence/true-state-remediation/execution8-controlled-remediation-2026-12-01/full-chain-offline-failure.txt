@@ -1,0 +1,4 @@
+Full-history offline migration reproduction (2026-12-01)
+Command: DATABASE_URL=postgresql://audit:audit@127.0.0.1:5432/audit PYTHONPATH=. .venv/bin/alembic upgrade 20261123_1200 --sql
+Result: failed before target revision at alembic/versions/20260524_1800_repair_auth_extensions_schema.py, where sa.inspect(op.get_bind()).get_table_names() raised sqlalchemy.exc.NoInspectionAvailable for Alembic's offline MockConnection.
+No database connection or mutation occurred.

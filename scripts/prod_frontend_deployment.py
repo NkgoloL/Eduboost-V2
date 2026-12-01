@@ -28,11 +28,12 @@ FRONTEND_SERVICE_BLOCK = """  frontend:
       context: ./app/frontend
       dockerfile: ../../docker/Dockerfile.frontend
       target: production
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?Set this to the authoritative API URL, derived from the ACA apiUrl output}
     environment:
       - NODE_ENV=production
       - NEXT_TELEMETRY_DISABLED=1
       - PORT=3050
-      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-/api/v2}
       - NEXT_PUBLIC_APP_ENV=production
       - NEXT_PUBLIC_ENABLE_DEV_SESSION=false
     expose:
@@ -94,7 +95,12 @@ def frontend_uses_production_target(text: str) -> bool:
     frontend_start = text.find("  frontend:")
     next_service = re.search(r"(?m)^  [a-zA-Z0-9_-]+:\s*$", text[frontend_start + 1 :])
     block = text[frontend_start:] if not next_service else text[frontend_start : frontend_start + 1 + next_service.start()]
-    return "target: production" in block and "docker/Dockerfile.frontend" in block and "./app/frontend" in block
+    return (
+        "target: production" in block
+        and "docker/Dockerfile.frontend" in block
+        and "./app/frontend" in block
+        and "NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:?" in block
+    )
 
 
 def nginx_depends_on_frontend(text: str) -> bool:

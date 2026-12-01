@@ -1,0 +1,81 @@
+{
+  "audit_date": "2026-12-01",
+  "source_commit": "ac89f59383ee6bd49ce1ed4638ab7290ccc7200f",
+  "original_checkout": {
+    "branch": "master",
+    "head": "ac89f59383ee6bd49ce1ed4638ab7290ccc7200f",
+    "ahead_behind_origin_master": "1 0",
+    "origin_master": "212f0174fdc3e1a72aefc5de4e9c24847e459215",
+    "origin_remediation_branch": "ac89f59383ee6bd49ce1ed4638ab7290ccc7200f",
+    "modified_tracked_files": 9,
+    "diff_sha256": "8d91b0334387572372e263e8c72a578283660eb72cabaeb7a2180748032b6fcf"
+  },
+  "isolated_worktree": {
+    "branch": "codex/e8-a-b-controlled-remediation",
+    "commit": "ac89f59383ee6bd49ce1ed4638ab7290ccc7200f",
+    "initially_clean": true
+  },
+  "authority": "PRD-11.0R.RUNTIME-RESTORE.EXECUTION-8",
+  "environment": {
+    "python": "CPython 3.12.3",
+    "dependency_source": "requirements/dev.txt",
+    "notable_versions": {
+      "fastapi": "0.141.1",
+      "pytest": "9.0.3",
+      "pydantic": "2.13.4",
+      "sqlalchemy": "2.0.30",
+      "alembic": "1.13.1"
+    }
+  },
+  "commands": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_learner_features_disabled_asgi.py tests/test_generated_content_requires_review.py",
+      "result": "exit 0; 24 passed, 2 warnings; 0 failed; 0 skipped",
+      "artifact": "targeted-tests.txt"
+    },
+    {
+      "command": ".venv/bin/python scripts/check_learner_feature_flags.py",
+      "result": "exit 0; learner flags fail-closed or pilot-authorized",
+      "artifact": "feature-flags.txt"
+    },
+    {
+      "command": ".venv/bin/python scripts/generate_route_inventory.py --check",
+      "result": "exit 0 under FastAPI 0.141.1; deprecation warning",
+      "artifact": "route-inventory.txt"
+    },
+    {
+      "command": ".venv/bin/python scripts/true_state_remediation/verify_final_program.py --json",
+      "result": "exit 0; valid=true; 174 tasks; see report for semantic limitations",
+      "artifact": "final-program-verifier.json"
+    },
+    {
+      "command": "DATABASE_URL=postgresql://audit:audit@127.0.0.1:5432/audit PYTHONPATH=. .venv/bin/alembic upgrade 20260922_1600:20261123_1200 --sql",
+      "result": "exit 0; revision-local offline SQL; no DB connection",
+      "artifact": "20261123_1200-up.sql"
+    },
+    {
+      "command": "DATABASE_URL=postgresql://audit:audit@127.0.0.1:5432/audit PYTHONPATH=. .venv/bin/alembic downgrade 20261123_1200:20260922_1600 --sql",
+      "result": "exit 0; revision-local offline SQL; no DB connection",
+      "artifact": "20261123_1200-down.sql"
+    },
+    {
+      "command": "DATABASE_URL=postgresql://audit:audit@127.0.0.1:5432/audit PYTHONPATH=. .venv/bin/alembic upgrade 20261123_1200 --sql",
+      "result": "failed at older migration due offline MockConnection inspection; no DB connection",
+      "artifact": "full-chain-offline-failure.txt"
+    }
+  ],
+  "artifact_sha256": {
+    "REPORT.md": "82a022d9850512b1b6dd06929fe7a79e05ac54cb6814e0827a07716e949d2fdf",
+    "targeted-tests.txt": "681cb348d9a4f35d952a9d16ff34718f694ac33917221189f9594976aaa59dc7",
+    "feature-flags.txt": "8d3ec412ecb768fc6d9d1cbaab36285ffcf5c60a60c44a378ac36a1af131956a",
+    "route-inventory.txt": "9fe13d5c477eea975c37faef7b9681891fd534a084411bf3a712f60aa9e9d1a2",
+    "final-program-verifier.json": "04e032b923f7966f4ffd9c4dc123af00a708438545cb5b0d4d60d5c071be0646",
+    "dependencies-freeze.txt": "da267f8629f676be28e11fa8c72879709615bbbedf00d7ffdf362a5f76900101",
+    "dependency-pin.sha256": "6b7b3f5e4d706d5b2d931fcad7ea889d5d79cf223b024f9849e6c6163e9eeb22",
+    "python-version.txt": "5b3e43dc38ca01e3f5a7854ba50d4330864b0c1e0f646650b2c78cf072acc366",
+    "20261123_1200-up.sql": "6abc1578d4f0406ac5fc3dc4504e00e6e728abb29f2b3edd0f39d7bb77d1a571",
+    "20261123_1200-down.sql": "62e29f088acc34f7bc1056fcd980dd627cfcba64a90392ea31abc5edee9ae475",
+    "full-chain-offline-failure.txt": "485e819eb16658516eaae49d661517a3faaaa556fde5b755be363a2682c4d999"
+  },
+  "manifest_note": "The manifest does not hash itself; all other listed evidence artifacts are hash-pinned. The full-chain failure note is a textual capture of the reproduced exception."
+}

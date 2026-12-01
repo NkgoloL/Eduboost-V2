@@ -1,0 +1,116 @@
+{
+  "checks": {
+    "bundle_chain": {
+      "bundles": {
+        "B01": {
+          "evidence_dir": "docs/release-evidence/true-state-remediation/b01",
+          "implementation_state": true,
+          "valid": true,
+          "verification": true
+        },
+        "B02": {
+          "evidence_dir": "docs/release-evidence/true-state-remediation/b02",
+          "implementation_state": true,
+          "valid": true,
+          "verification": true
+        },
+        "B03": {
+          "evidence_dir": "docs/release-evidence/true-state-remediation/b03",
+          "implementation_state": true,
+          "valid": true,
+          "verification": true
+        },
+        "B04": {
+          "evidence_dir": "docs/release-evidence/true-state-remediation/b04",
+          "implementation_state": true,
+          "valid": true,
+          "verification": true
+        },
+        "B05": {
+          "evidence_dir": "docs/release-evidence/true-state-remediation/b05",
+          "implementation_state": true,
+          "valid": true,
+          "verification": true
+        },
+        "B06": {
+          "evidence_dir": "docs/release-evidence/true-state-remediation/b06",
+          "implementation_state": true,
+          "valid": true,
+          "verification": true
+        },
+        "B07": {
+          "evidence_dir": "docs/release-evidence/true-state-remediation/b07",
+          "implementation_state": true,
+          "valid": true,
+          "verification": true
+        }
+      },
+      "valid": true
+    },
+    "engineering_proofs": {
+      "digests": {
+        "app/core/pii_sanitizer.py": "24ea77d3aa95938573f7a54ca7a0bd6306c2aab22509223b79cd91f932f6163d",
+        "app/middleware/api_deprecation.py": "7f5bc02c24892d090eac20c1cef2c9295a614b2d368c1af24187ac39c76d3003",
+        "app/services/ai_budget_guard.py": "2b370df391ccc790882a953be237d6bf3e7ed3e861b17d664d2367e6ba48bd2e",
+        "app/services/billing_guard.py": "8c5457fc46badadfdfa5efb0bffbd173c95d8cf77ce508431864a23e2ed13f04",
+        "app/services/mastery_engine.py": "c05f5e2ced475cffaa59cd685737912e10fa40579f6fc45a80d4ea1cd747be88",
+        "app/services/popia_dsr_service.py": "e272cbdc5084697a676fc7f3773b17c082aaa2566e675e6a06153681bdc0851e",
+        "docs/architecture/technical_debt_ratchets.json": "b2df292c9bb5283f9b6ba244e06488698e6163315c9bf7db492bd9b25601ee9e",
+        "docs/curriculum/post_launch_educational_limitations_memo.md": "1a487ca33bfe216ee10a025dc00f5515e56bb77dfebfa037d2aa59c6b3409ac5",
+        "docs/infrastructure/cost_and_capacity_model.md": "94e2239aadda5719b78c01809a087288e498fc356fd9040d1f228540613fdc8c",
+        "docs/operations/access_and_evidence_custody_report.md": "47f965752174a8579c74ffdf58516e99bbc54700aed41e209f12b3d14130d218",
+        "docs/operations/operational_handover_runbook.md": "ef716da4481f4dddbcb421be05864552f1d797847a9023e44cafefc716db678d",
+        "docs/operations/stabilization_dashboard_spec.md": "8eb7e3e88470b8c219bebd33ca9c9da7199f38f01a347a9862dc895d78a587df",
+        "docs/release/pilot_monitoring_spec.md": "efc1096bd3cc3cd6dc74e0bfb043e377c36a8b2be2b7c6b66241ac54a4659d36",
+        "docs/release/pilot_stop_rollback_criteria.md": "8ea5781bdeb1a60dd15697c3b552dc8804830013ba00e081226e8d69b4d33580",
+        "docs/release/post_deployment_verification_runbook.md": "bcb6dd39ff1fedbc76f65be19958c78ab0044c12e80b3486ce1b499b1d1619d3",
+        "docs/release/post_remediation_formal_review.md": "431c1f191f3a7b0a81af1264b0e75fef3acbb04a3f3d9812408b04ebefcb85d9",
+        "docs/releases/true_state_release_statement.md": "2f68a80bc5afeb6006e98146d2b452312b7bd880e047a92d714073e7a9ca20ff",
+        "docs/roadmap/production_readiness/defect_register_baseline.json": "86bdf7e4a624c32512a8d8b252e5f6adab2fc229c21d17cf12519a11883d0c5d",
+        "scripts/true_state_remediation/check_router_repo_isolation.py": "3099c62ce4a3b44fb98fddc83b29b771ddbaca0a9d7498263bbdef43610c5770",
+        "tests/integration/test_audit_immutability.py": "c1290fe54263c25022a8ed78638b6a4e35e0afa19c52d0c368068e11f1267688",
+        "tests/integration/test_billing_lock_enforcement.py": "ea14a41013b701f7095dbcf2247ecc83c933d50c49f39b6bf7116be09515c434",
+        "tests/integration/test_disaster_recovery_drill.py": "1fa0aac3939411b0393d51d8234cabf4c1db1a0126a7e87921acaa2d6af006fb",
+        "tests/integration/test_popia_dsr_automation.py": "cb09d764a4678f24f190693a3a91d13d06db0e3e350ff10833bd1528e37122f4"
+      },
+      "missing": [],
+      "total_required": 23,
+      "valid": true,
+      "verified_count": 23
+    },
+    "register": {
+      "errors": [],
+      "release_boundaries": {
+        "failures": [],
+        "inspected": [
+          "docs/roadmap/production_readiness/production_readiness_register.json",
+          "docs/roadmap/production_readiness/prd11_production_release_register.json",
+          "docs/roadmap/production_readiness/true_state_remediation_register.json"
+        ],
+        "valid": true
+      },
+      "task_count": 174,
+      "valid": true
+    },
+    "release_boundaries": {
+      "failures": [],
+      "inspected": [
+        "docs/roadmap/production_readiness/production_readiness_register.json",
+        "docs/roadmap/production_readiness/prd11_production_release_register.json",
+        "docs/roadmap/production_readiness/true_state_remediation_register.json"
+      ],
+      "valid": true
+    }
+  },
+  "git": {
+    "available": true,
+    "branch": "codex/e8-a-b-controlled-remediation",
+    "clean": true,
+    "commit": "ac89f59383ee6bd49ce1ed4638ab7290ccc7200f",
+    "status_porcelain": "",
+    "submodules": ""
+  },
+  "schema_version": "eduboost/true-state-remediation/final-program-verification/v1",
+  "valid": true,
+  "verified_at": "2026-12-01T12:37:39.997690+00:00"
+}
